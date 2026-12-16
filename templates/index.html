@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10231d">
+    <title>Chessly — play and learn chess</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Chessly home"><span class="brand-mark">♞</span> chessly</a>
+      <div class="topbar-actions">
+        <div class="topbar-note"><span class="online-dot"></span> Play together, learn as you go</div>
+        <div class="appearance-menu">
+          <button id="appearance-toggle" class="button button-secondary appearance-toggle" type="button" aria-expanded="false" aria-controls="appearance-panel">Appearance</button>
+          <div id="appearance-panel" class="appearance-panel hidden">
+            <label for="theme-choice">Theme</label>
+            <select id="theme-choice">
+              <option value="light">Light mode</option>
+              <option value="dark">Dark mode</option>
+            </select>
+            <label for="piece-color-choice">Piece colors</label>
+            <select id="piece-color-choice">
+              <option value="classic">Classic</option>
+              <option value="blue">Ocean blue</option>
+              <option value="red">Ruby red</option>
+              <option value="green">Forest green</option>
+              <option value="purple">Amethyst purple</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="lobby" class="lobby">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR NEXT MOVE STARTS HERE</p>
+          <h1>A little strategy.<br><span>A lot of fun.</span></h1>
+          <p class="hero-description">Play a friend online and pick up chess skills one move at a time.</p>
+        </div>
+        <form id="join-form" class="join-card">
+          <label for="player-name">Your name</label>
+          <input id="player-name" name="name" maxlength="20" placeholder="e.g. Alex" autocomplete="nickname">
+          <label for="room-code">Room code</label>
+          <input id="room-code" name="room" maxlength="8" placeholder="Enter a code or make one" autocomplete="off">
+          <button class="button button-primary" type="submit">Join game <span aria-hidden="true">→</span></button>
+          <button id="create-room" class="button button-secondary" type="button">Create a new room</button>
+          <label for="bot-level">Bot strength</label>
+          <select id="bot-level" name="bot-level">
+            <option value="beginner">Beginner — random moves</option>
+            <option value="intermediate">Intermediate — values pieces</option>
+            <option value="advanced">Advanced — thinks ahead</option>
+          </select>
+          <button id="play-bot" class="button button-secondary" type="button">Play against a bot</button>
+          <p id="lobby-message" class="form-message" aria-live="polite"></p>
+          <p class="privacy-note">Share the room code with a friend. No account needed.</p>
+        </form>
+      </section>
+
+      <section id="game" class="game-layout hidden" aria-label="Chess game">
+        <div class="play-column">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">YOUR GAME</p>
+              <h1>Room <span id="room-label"></span></h1>
+            </div>
+            <button id="copy-room" class="button button-secondary compact" type="button">Copy invite link</button>
+          </div>
+          <div id="game-status" class="status-card" aria-live="polite">
+            <span class="status-indicator"></span><span id="status-text">Connecting…</span>
+          </div>
+          <div class="board-wrap">
+            <div class="player-label"><span class="player-stone black-stone"></span><span id="black-player">Waiting for opponent</span></div>
+            <div id="chessboard" class="chessboard" role="grid" aria-label="Chess board"></div>
+            <div class="player-label"><span class="player-stone white-stone"></span><span id="white-player">Waiting for opponent</span></div>
+          </div>
+          <div class="game-actions">
+            <button id="new-game" class="button button-secondary" type="button">New game</button>
+            <p id="last-move" class="last-move" aria-live="polite">Moves will appear here.</p>
+          </div>
+        </div>
+
+        <aside class="coach-panel">
+          <div class="panel-heading">
+            <span class="coach-icon">✦</span>
+            <div><p class="eyebrow">YOUR CHESS COACH</p><h2>Learn as you play</h2></div>
+          </div>
+          <div id="coach-tip" class="coach-tip"><strong>Welcome to the board!</strong><p>Choose a piece to see its legal moves, then choose a highlighted square.</p></div>
+          <div class="lesson-heading"><h3>Quick lessons</h3><span>3 MIN EACH</span></div>
+          <div id="lesson-list" class="lesson-list"></div>
+          <div id="lesson-detail" class="lesson-detail" aria-live="polite"></div>
+        </aside>
+      </section>
+    </main>
+    <footer><span>♞</span> Chessly <span class="footer-divider">·</span> Learn one move at a time</footer>
+  </body>
+</html>
